@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "site": "fir-demo-85e0e-42d83",
+    "public": "MovieFlex/movieflex-ui/build",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

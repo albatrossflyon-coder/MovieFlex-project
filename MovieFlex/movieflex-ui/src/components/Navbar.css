@@ -1,0 +1,103 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 200;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+  transition: background 0.4s ease;
+  box-sizing: border-box;
+}
+
+.navbar--scrolled {
+  background: #141414;
+}
+
+/* ── Logo ── */
+.navbar__logoText {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #e50914;
+  letter-spacing: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-right: 30px;
+}
+
+.navbar__logo {
+  height: 44px;
+  object-fit: contain;
+  cursor: pointer;
+  margin-right: 30px;
+}
+
+/* ── Left side ── */
+.navbar__left {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 22px;
+}
+
+.navbar__links li {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 8px 18px;
+  border-radius: 6px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.navbar__links li:hover {
+  background: rgba(229, 9, 20, 0.8);
+  border-color: #e50914;
+}
+
+/* ── Right side ── */
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar__user {
+  color: #aaa;
+  font-size: 0.8rem;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar__signout {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.navbar__signout:hover {
+  background: rgba(229, 9, 20, 0.8);
+  border-color: #e50914;
+}

@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "fir-demo-85e0e"
+  },
+  "targets": {
+    "fir-demo-85e0e": {
+      "hosting": {
+        "movieflex": [
+          "fir-demo-85e0e-42d83"
+        ]
+      }
+    }
+  }
+}
