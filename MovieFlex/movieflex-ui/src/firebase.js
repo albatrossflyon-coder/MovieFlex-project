@@ -11,12 +11,26 @@ const firebaseConfig = {
     appId: process.env.REACT_APP_FIREBASE_APP_ID,
 };
 
-if (!firebaseConfig.apiKey) {
-    throw new Error("❌ FIREBASE API KEY MISSING! Check your .env.local file.");
-}
+let db;
+let auth;
 
-const firebaseApp = firebase.initializeApp(firebaseConfig);
-const db = firebaseApp.firestore();
-const auth = firebase.auth();
+if (!firebaseConfig.apiKey) {
+    // ponytail: no real Firebase project configured — stub auth so the app
+    // still renders (login/watchlist features just won't work). Real fix
+    // is setting REACT_APP_FIREBASE_* in .env.local.
+    console.warn("⚠️ Firebase not configured — running without auth/watchlist. Set REACT_APP_FIREBASE_API_KEY to enable.");
+    auth = {
+        currentUser: null,
+        onAuthStateChanged: (cb) => { cb(null); return () => {}; },
+        signOut: async () => {},
+        createUserWithEmailAndPassword: async () => { throw new Error("Firebase not configured"); },
+        signInWithEmailAndPassword: async () => { throw new Error("Firebase not configured"); },
+    };
+    db = { collection: () => { throw new Error("Firebase not configured"); } };
+} else {
+    const firebaseApp = firebase.initializeApp(firebaseConfig);
+    db = firebaseApp.firestore();
+    auth = firebase.auth();
+}
 
 export { db, auth };
